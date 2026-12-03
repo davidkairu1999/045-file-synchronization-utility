@@ -1,0 +1,83 @@
+.venv/bin/python tests/demo.py
+Actual CLI execution; owned root paths are abbreviated and root/ok JSON fields omitted.
+$ p100-sync plan <owned-source> <owned-destination>
+{
+  "counts": {
+    "conflict": 1,
+    "identical": 0,
+    "missing": 1,
+    "unsupported": 0
+  },
+  "entries": [
+    {
+      "kind": "file",
+      "path": "conflict.txt",
+      "reason": "content_differs",
+      "sha256": "06590d39acc28e1c80a9077601d31e3e890f20a900d327fbdf2b05c47fad9674",
+      "size": 17,
+      "status": "conflict"
+    },
+    {
+      "kind": "file",
+      "path": "new.txt",
+      "reason": "",
+      "sha256": "533d068b9118cc734bcd6108d10a11d5cfe42a5f25f4dc2fc7682075802b7f33",
+      "size": 19,
+      "status": "missing"
+    }
+  ]
+}
+exit status: 0
+$ p100-sync apply <owned-source> <owned-destination> --confirm-copy-missing
+{
+  "counts": {
+    "conflict": 1,
+    "copied": 1,
+    "created_directory": 0,
+    "failed": 0,
+    "identical": 0,
+    "unsupported": 0
+  },
+  "entries": [
+    {
+      "detail": "content_differs",
+      "path": "conflict.txt",
+      "status": "conflict"
+    },
+    {
+      "detail": "",
+      "path": "new.txt",
+      "status": "copied"
+    }
+  ]
+}
+exit status: 1
+$ p100-sync plan <owned-source> <owned-destination>
+{
+  "counts": {
+    "conflict": 1,
+    "identical": 1,
+    "missing": 0,
+    "unsupported": 0
+  },
+  "entries": [
+    {
+      "kind": "file",
+      "path": "conflict.txt",
+      "reason": "content_differs",
+      "sha256": "06590d39acc28e1c80a9077601d31e3e890f20a900d327fbdf2b05c47fad9674",
+      "size": 17,
+      "status": "conflict"
+    },
+    {
+      "kind": "file",
+      "path": "new.txt",
+      "reason": "",
+      "sha256": "533d068b9118cc734bcd6108d10a11d5cfe42a5f25f4dc2fc7682075802b7f33",
+      "size": 19,
+      "status": "identical"
+    }
+  ]
+}
+exit status: 0
+conflict preserved: preserved destination

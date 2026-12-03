@@ -1,0 +1,55 @@
+{
+  "project": "045",
+  "date": "2026-12-02",
+  "python": "3.12.2",
+  "platform": "Darwin arm64",
+  "tests_collected": 58,
+  "tests_passed": 56,
+  "tests_skipped": 2,
+  "integration_tests": 12,
+  "test_groups": {
+    "cli": 12,
+    "failure_injection": 15,
+    "core": 31
+  },
+  "skip_reason": "Local filesystem aliases two within-tree case/Unicode collision spellings; cross-tree collision checks passed.",
+  "checks": {
+    "ruff_lint": "PASS",
+    "ruff_format": "PASS",
+    "pytest": "PASS",
+    "coverage": "PASS",
+    "pip_check": "PASS",
+    "pip_audit": "PASS",
+    "sdist": "PASS",
+    "wheel": "PASS",
+    "installed_wheel": "PASS",
+    "demo": "PASS"
+  },
+  "coverage": {
+    "covered_lines": 418,
+    "num_statements": 464,
+    "percent_covered": 87.18354430379746,
+    "percent_covered_display": "87",
+    "missing_lines": 46,
+    "excluded_lines": 0,
+    "percent_statements_covered": 90.08620689655173,
+    "percent_statements_covered_display": "90",
+    "num_branches": 168,
+    "num_partial_branches": 35,
+    "covered_branches": 133,
+    "missing_branches": 35,
+    "percent_branches_covered": 79.16666666666667,
+    "percent_branches_covered_display": "79"
+  },
+  "audit": {
+    "dependencies": 39,
+    "known_vulnerabilities": 0,
+    "ignored_findings": 0
+  },
+  "sanitizers": "Not applicable to this pure Python implementation; no C sanitizer results claimed.",
+  "learning": {
+    "documentationReviewed": false,
+    "personalWalkthrough": false,
+    "independentChange": false
+  }
+}
